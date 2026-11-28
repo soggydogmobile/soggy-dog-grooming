@@ -1,9 +1,9 @@
 {
-  "name": "The Soggy Dog — My Grooming Hub",
-  "short_name": "Soggy Dog",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fff8ed",
-  "theme_color": "#3a9c95",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+"name":"The Soggy Dog Grooming Hub",
+"short_name":"Soggy Dog",
+"start_url":"./",
+"display":"standalone",
+"background_color":"#f7f5ef",
+"theme_color":"#378d85",
+"icons":[{"src":"./icon.svg","sizes":"256x256","type":"image/svg+xml","purpose":"any maskable"}]
 }
