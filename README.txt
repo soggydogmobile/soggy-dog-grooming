@@ -1,14 +1,22 @@
-SOGGY DOG – CONSOLIDATED TEST BUILD v29
+SOGGY DOG – TRAVEL DISTANCE FIX v33
 
-TEST BUILD ONLY. Not deployed to Netlify or pushed to GitHub. Existing Supabase project configuration and data schema are retained. No live records were changed while preparing this package.
+This is an updated GitHub Pages app package based on the v32 build.
 
-Changes in v29:
-1. FULLY BOOKED controls are now available directly in Booking diary. Choose a date and mark/unmark it. Existing bookings remain; new bookings are blocked on marked dates. Existing bookings may still be edited on their already-booked date. The marker is also visible in the diary and My weeks planner.
-2. Passkey / Face ID UI added: sign in with passkey, and register a passkey after normal sign-in. Email/password remains available.
-3. Passkeys require Supabase Auth Passkeys to be enabled, WebAuthn relying-party domain/origin configuration for the final HTTPS website, and a current supabase-js version supporting experimental passkeys. Until configured on the Supabase dashboard, the buttons may return a setup error.
-4. Service area rules retained from v28: normal area Ledge Point–Madeley; South Trip to Pemberton; one-off booking override such as Treeby.
+Changes:
+- Suburb matching now recognises suburb names inside common address formats, including state labels and Australian postcodes (for example, “Mindarie WA 6030”).
+- The same suburb resolver is used for travel-distance estimates and service-area boundary checks.
+- Mindarie to Alkimos now resolves correctly and estimates approximately 9 km / 14 minutes using the app's existing rough suburb-level estimate. This is not live road navigation.
+- Unknown suburbs still produce a clear check-the-address warning rather than being silently treated as a known distance.
+- Corrected the north/south latitude comparison in the service-area boundary check so suburbs south of Ledge Point are not incorrectly classified as north of the service limit.
+- Service worker cache version updated to v33 so browsers fetch the new app files.
 
-Important: extracted local index.html is not the right environment for Face ID; use the final HTTPS Netlify website. The passkey feature is experimental in Supabase.
+Deployment:
+Upload the extracted files to the existing GitHub repository’s main branch, replacing the matching site files. Do not upload the ZIP itself. Keep the verified customer-data backup separate and safe.
 
-
-V32 visual update: dates marked FULLY BOOKED show a pale-red day panel and pale-red booking cards in the Bookings page. The FULLY BOOKED override confirmation remains available; the marker stays visible after an override.
+Testing performed:
+- JavaScript syntax check passed.
+- “Mindarie WA 6030” resolves to Mindarie.
+- “Alkimos, WA 6038” resolves to Alkimos.
+- Mindarie–Alkimos distance estimate returns 9 km / 14 minutes.
+- The pair does not trigger the >20 km travel warning.
+- Alkimos is classified within the normal main service area.
