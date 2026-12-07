@@ -424,6 +424,9 @@ button,.tab,.dog-card{touch-action:manipulation; -webkit-tap-highlight-color:tra
 .planner-empty-day{padding:8px 0 2px 8px}
 .full-day-label{display:inline-block;margin:8px 0 2px;padding:5px 9px;border-radius:6px;background:#fce8e8;color:#9f2525;font-weight:800;font-size:.78rem;letter-spacing:.05em}
 .planner-day.fully-booked{border:1px solid #e6bcbc;background:#fff8f8}
+
+/* Keep status-hidden SMS buttons hidden despite .btn display styling. */
+.btn[hidden], button[hidden] { display: none !important; }
 </style>
 
 
